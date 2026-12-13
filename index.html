@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latansa Nury — Data Science, AI &amp; Machine Learning</title>
+<meta name="description" content="Portofolio Latansa Nury tentang Data Science, AI, dan Machine Learning, dengan proyek analisis data, sinyal, dan citra.">
+<style>
+:root {
+  --page:#e2e9f8; --paper:#fcfdff; --hero:#eef2ff; --ink:#17233d;
+  --body:#46546c; --line:#dbe3f1; --accent:#4355bc; --accent-hover:#33439d;
+  --accent-text:#3748a9; --accent-soft:#dce4ff; --surface:#f0f3ff;
+  --shadow:0 12px 32px #17233d16;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {margin:0;background:var(--page);color:var(--ink);font:16px/1.6 "Segoe UI", Arial, sans-serif}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {line-height:1.13;letter-spacing:-.035em}
+h2 {font-size:clamp(1.85rem,4vw,2.65rem);font-weight:800}
+h3 {font-size:1.18rem}
+p {color:var(--body)}
+a {color:inherit}
+img {display:block;max-width:100%}
+button {font:inherit}
+:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+[hidden] {display:none!important}
+.skip {position:absolute;left:1rem;top:-6rem;z-index:5;background:white;padding:.6rem 1rem}
+.skip:focus {top:1rem}
+.page {max-width:1120px;margin:40px auto;padding:0;background:var(--paper);border-radius:28px;overflow:hidden;box-shadow:0 20px 55px #17233d16}
+.inner {width:min(100% - 112px, 1000px);margin-inline:auto}
+.topbar,.hero,.education {background:var(--hero)}
+.topbar .inner {min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand {display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;white-space:nowrap}
+.brand-mark {width:31px;height:22px;position:relative;display:inline-block}
+.brand-mark::before,.brand-mark::after {content:"";position:absolute;top:1px;width:20px;height:20px;border-radius:50%}
+.brand-mark::before {left:0;background:var(--accent)}
+.brand-mark::after {right:0;background:var(--ink)}
+nav {display:flex;align-items:center;gap:clamp(16px,3vw,36px)}
+nav a,.footer-links a {font-size:.86rem;text-decoration:none;font-weight:650}
+nav a:hover,.footer-links a:hover {color:var(--accent-text)}
+.menu-toggle {display:none;border:1px solid var(--line);background:var(--paper);padding:7px 14px;border-radius:10px;cursor:pointer}
+.btn {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 22px;border:0;border-radius:100px;background:var(--accent);color:white;font-weight:750;font-size:.87rem;text-decoration:none;cursor:pointer;transition:background .18s,transform .18s}
+.btn:hover {background:var(--accent-hover);transform:translateY(-2px)}
+.hero {background-image:radial-gradient(circle,#4355bc24 1px,transparent 1px);background-size:24px 24px}
+.hero .inner {display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:445px}
+.hero-copy {padding-block:50px;position:relative;z-index:1}
+.hero h1 {font-size:clamp(3rem,6.1vw,5.15rem);font-weight:850;letter-spacing:-.065em}
+.hero h1 span {display:block;color:var(--accent-text)}
+.hero p {margin:21px 0 27px;max-width:42ch}
+.actions {display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.action-link {display:inline-flex;align-items:center;gap:9px;font-weight:750;font-size:.87rem;text-decoration:none}
+.action-link:hover {text-decoration:underline}
+.action-link span,.circle-icon {display:grid;place-items:center;width:28px;aspect-ratio:1;border-radius:50%;background:var(--accent-soft);color:var(--accent-text)}
+.portrait {position:relative;align-self:end;isolation:isolate;aspect-ratio:1.04;display:grid;align-items:end}
+.portrait::before,.portrait::after {content:"";position:absolute;z-index:-1;border-radius:50%;aspect-ratio:1}
+.portrait::before {width:78%;top:5%;left:13%;background:var(--accent-soft)}
+.portrait::after {width:85%;top:2%;left:10%;border:2px solid transparent;border-right-color:#7788de;transform:rotate(-16deg)}
+.portrait img {position:absolute;left:50%;bottom:5%;width:76%;height:86%;transform:translateX(-50%);object-fit:cover;object-position:center 22%;border:5px solid var(--paper);border-radius:50%;box-shadow:var(--shadow)}
+.section {padding-block:70px}
+.intro {text-align:center;margin:0 auto 34px;max-width:560px}
+.intro p {margin-top:12px}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.service {padding:26px 20px;text-align:center;border:1px solid var(--line);border-radius:14px}
+.service:first-child {background:var(--surface);border-color:transparent}
+.service .circle-icon {margin:0 auto 15px;width:45px;font:750 .78rem ui-monospace, Consolas, monospace}
+.service p,.project p {margin-top:9px;font-size:.9rem}
+.additional-skill {margin-top:17px;padding:18px 20px;border:1px solid var(--line);border-radius:14px}
+.additional-skill .actions {margin-top:12px}
+.additional-skill p {margin-top:10px;font-size:.9rem}
+.teaching-gallery {width:min(680px,calc(100% - 32px));max-height:calc(100% - 32px);padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.teaching-gallery::backdrop {background:#17233d9c}
+.gallery-header {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.gallery-header h2 {font-size:clamp(1.35rem,4vw,1.8rem)}
+.gallery-photos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gallery-photos figure {margin:0}
+.gallery-photos figcaption {margin-top:8px;font-size:.9rem;font-weight:700}
+.gallery-photos img,.photo-placeholder {width:100%;aspect-ratio:4/3;border-radius:12px}
+.gallery-photos img {object-fit:contain;background:var(--surface)}
+.photo-placeholder {display:grid;place-items:center;padding:12px;background:var(--surface);color:var(--body);border:1px dashed #8795c8;text-align:center;font-size:.85rem}
+.about {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px;padding-top:12px}
+.about .portrait {width:min(100%,375px);margin-inline:auto;background:radial-gradient(ellipse at bottom,var(--accent-soft),transparent 74%);border-radius:20px;overflow:hidden}
+.about .portrait::before {width:74%;left:-3%;top:36%;border-radius:25px;transform:rotate(19deg)}
+.about .portrait::after,.contact .portrait::after {display:none}
+.about p {margin:16px 0}
+.about dl {margin:22px 0 0}
+.about dl div {display:grid;grid-template-columns:78px 1fr;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+.about dt {font-weight:750}
+.about dd {margin:0;color:var(--body);overflow-wrap:anywhere}
+.education {padding-block:50px}
+.education .intro {margin-bottom:22px}
+.education-grid {display:grid;grid-template-columns:1fr 1fr;gap:17px;max-width:690px;margin:auto}
+.course {padding:20px;background:var(--paper);border-radius:13px;box-shadow:var(--shadow)}
+.course:nth-child(2) {background:var(--surface)}
+.course p {margin-top:8px;font-size:.88rem}
+.project {border-radius:16px;padding:12px;min-width:0}
+.project:nth-child(1) {background:#e3ebff;--chart:#4355bc}
+.project:nth-child(2) {background:#dcf4ee;--chart:#177861}
+.project:nth-child(3) {background:#eee8ff;--chart:#6d49aa}
+.project:nth-child(4) {background:#ffeddc;--chart:#8a4c24}
+.project:nth-child(5) {background:#f8e5ee;--chart:#8a3560}
+.project:nth-child(6) {background:#e0f0fb;--chart:#245b80}
+.project:nth-child(7) {background:#f4eed8;--chart:#765815}
+.project-copy {padding:16px 8px 5px}
+.project small {display:block;margin-bottom:6px;font-weight:700;color:var(--body)}
+.project details {margin-top:12px;font-size:.86rem}
+.project summary {cursor:pointer;font-weight:750;width:fit-content}
+.project-visual {height:156px;border-radius:10px;background:#ffffffa8;display:grid;place-items:center;padding:20px}
+.plot {width:100%;height:100%;border:solid var(--line);border-width:0 0 1px 1px;background-image:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}
+.bars {display:flex;align-items:end;gap:7%;padding-inline:8%}
+.bars span {flex:1;height:var(--bar-height);background:var(--chart);border-radius:4px 4px 0 0}
+.waveform {align-items:center;gap:4%;border:0;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.waveform span {border-radius:4px}
+.scatter {position:relative}
+.scatter span {position:absolute;left:var(--x);bottom:var(--y);width:10px;aspect-ratio:1;background:var(--chart);border-radius:50%}
+.text-visual {display:grid;gap:7px;width:100%;max-width:190px}
+.text-visual span {display:block;width:fit-content;max-width:100%;border-radius:8px;padding:4px 9px;background:color-mix(in srgb,var(--chart) 12%,white);color:var(--chart);font:650 .75rem/1.5 ui-monospace, Consolas, monospace}
+.contact {background:var(--hero);border-radius:22px;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;padding:0 48px;overflow:hidden}
+.contact-copy {padding-block:40px}
+.contact p {margin:11px 0 18px}
+.contact .portrait {width:min(100%,285px);margin-inline:auto}
+footer {padding:25px 0;text-align:center}
+.footer-links {display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px}
+footer p {font-size:.8rem;margin-top:10px}
+@media (max-width:1190px) {.page {margin-inline:24px}}
+@media (max-width:800px) {
+  .inner {width:calc(100% - 60px)}
+  .page {margin:24px 16px}
+  .hero .inner {min-height:0}
+  .hero h1 {font-size:clamp(2.4rem,6.5vw,4rem)}
+  .section {padding-block:53px}
+  .about {gap:30px;padding-top:0}
+  .service {padding:18px 12px}
+}
+@media (max-width:660px) {
+  .page {margin:10px;border-radius:20px}
+  .inner {width:calc(100% - 36px)}
+  .topbar .inner {flex-wrap:wrap;min-height:62px;padding-block:9px}
+  .topbar .header-cta {display:none}
+  .js .menu-toggle {display:inline-flex}
+  .js nav:not(.open) {display:none}
+  nav {width:100%;flex-wrap:wrap;gap:8px 20px;padding-bottom:8px}
+  nav a {padding-block:6px}
+  .hero .inner,.about,.contact {grid-template-columns:1fr}
+  .hero-copy {padding:33px 0 12px}
+  .hero .portrait {width:min(100%,370px);margin-inline:auto}
+  .hero p {margin:15px 0 20px}
+  .grid {grid-template-columns:1fr}
+  .about .portrait {order:2}
+  .contact {padding:0 20px}
+  .contact-copy {padding:29px 0 6px}
+  .contact .portrait {width:min(100%,220px)}
+}
+@media (max-width:400px) {.education-grid,.gallery-photos {grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}.btn {transition:none}.btn:hover {transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#utama">Lompat ke konten</a>
+<div class="page" id="beranda">
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="#beranda"><span class="brand-mark" aria-hidden="true"></span>Latansa Nury</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigasi">Menu</button>
+      <nav id="navigasi" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a><a href="#layanan">Fokus</a><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a>
+      </nav>
+      <a class="btn header-cta" href="#kontak">Hubungi saya</a>
+    </div>
+  </header>
+  <main id="utama">
+    <section class="hero" aria-labelledby="judul">
+      <div class="inner">
+        <div class="hero-copy">
+          <h1 id="judul">Halo, saya<span>Latansa Nury.</span></h1>
+          <p>Portofolio saya berfokus pada <strong>Data Science, AI, dan Machine Learning</strong>. Saya tertarik menemukan pola dalam data dan menguji bagaimana model dapat membantu menjawab pertanyaan.</p>
+          <div class="actions">
+            <a class="btn" href="#kontak">Hubungi saya</a>
+            <a class="action-link" href="#proyek"><span aria-hidden="true">↗</span> Lihat proyek</a>
+          </div>
+        </div>
+        <div class="portrait"><img src="potret-latansa-nury.jpg" alt="Potret Latansa Nury"></div>
+      </div>
+    </section>
+    <section class="inner section" id="layanan">
+      <div class="intro"><h2>Fokus Saya</h2></div>
+      <div class="grid">
+        <article class="service"><span class="circle-icon" aria-hidden="true">DS</span><h3>Data Science</h3><p>Membersihkan, mengeksplorasi, dan memvisualisasikan data untuk memahami pola.</p></article>
+        <article class="service"><span class="circle-icon" aria-hidden="true">AI</span><h3>Artificial Intelligence</h3><p>Mempelajari penerapan AI untuk mengolah teks dan membantu menjawab pertanyaan.</p></article>
+        <article class="service"><span class="circle-icon" aria-hidden="true">ML</span><h3>Machine Learning</h3><p>Melatih dan membandingkan model untuk tugas klasifikasi dan prediksi.</p></article>
+      </div>
+      <article class="additional-skill">
+        <h3>Keahlian Tambahan</h3>
+        <p>Saya pernah membuat LMS kursus coding anak dengan Webflow, serta mengajar matematika dan koding.</p>
+        <div class="actions">
+          <!-- Ganti href dengan URL situs LMS saat sudah tersedia. -->
+          <a class="btn" href="https://example.com/" target="_blank" rel="noopener">Buka LMS Webflow (tautan contoh)</a>
+          <button class="btn" type="button" id="buka-foto-mengajar" aria-haspopup="dialog" aria-controls="foto-mengajar">Lihat foto mengajar</button>
+        </div>
+      </article>
+      <dialog class="teaching-gallery" id="foto-mengajar" aria-labelledby="judul-foto-mengajar">
+        <div class="gallery-header">
+          <h2 id="judul-foto-mengajar">Foto Mengajar</h2>
+          <form method="dialog"><button class="btn" type="submit" autofocus>Tutup</button></form>
+        </div>
+        <div class="gallery-photos">
+          <figure>
+            <!-- Ganti div placeholder dengan <img src="mengajar-online.jpg" alt="Deskripsi foto mengajar online">. -->
+            <div class="photo-placeholder">Tempat foto sementara</div>
+            <figcaption>Mengajar online</figcaption>
+          </figure>
+          <figure>
+            <!-- Ganti div placeholder dengan <img src="mengajar-offline.jpg" alt="Deskripsi foto mengajar offline">. -->
+            <div class="photo-placeholder">Tempat foto sementara</div>
+            <figcaption>Mengajar offline</figcaption>
+          </figure>
+        </div>
+      </dialog>
+    </section>
+    <section class="inner section about" id="tentang">
+      <div class="portrait" aria-hidden="true"><img src="potret-latansa-nury.jpg" alt="" loading="lazy"></div>
+      <div><h2>Tentang Saya</h2><p>Bagian yang paling saya sukai dari proyek data adalah merumuskan pertanyaan, memeriksa kualitas data, lalu menjelaskan temuan dengan bahasa yang mudah dipahami.</p>
+        <dl><div><dt>Minat</dt><dd>Visualisasi data, evaluasi model, dan analisis teks</dd></div><div><dt>Lokasi</dt><dd>Indonesia</dd></div><div><dt>Bahasa</dt><dd>Indonesia dan Inggris</dd></div></dl>
+      </div>
+    </section>
+    <section class="education">
+      <div class="inner">
+        <div class="intro"><h2>Bidang yang Saya Pelajari</h2></div>
+        <div class="education-grid">
+          <article class="course"><h3>Statistik dan Analisis Data</h3><p>Statistik deskriptif, eksplorasi data dengan Python, dan kueri SQL.</p></article>
+          <article class="course"><h3>Pemodelan dan Evaluasi</h3><p>Prapemrosesan data, validasi silang, dan pemilihan metrik.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="inner section" id="proyek">
+      <div class="intro"><h2>Contoh Proyek</h2><p>Eksplorasi data dan penerapan AI untuk menganalisis sinyal, citra, dan teks.</p></div>
+      <div class="grid">
+        <article class="project">
+          <div class="project-visual" aria-hidden="true"><div class="plot scatter">
+            <span style="--x:12%;--y:17%"></span><span style="--x:28%;--y:19%"></span><span style="--x:22%;--y:36%"></span><span style="--x:42%;--y:27%"></span><span style="--x:57%;--y:64%"></span><span style="--x:72%;--y:57%"></span><span style="--x:80%;--y:77%"></span><span style="--x:64%;--y:81%"></span>
+          </div></div>
+          <div class="project-copy"><small>Machine Learning</small><h3>Klasifikasi Aktivitas Manusia</h3><p>Membedakan aktivitas seperti berjalan, duduk, dan berdiri dari data sensor gerak.</p><details><summary>Detail proyek</summary><p>Rencana eksperimen mencakup ekstraksi fitur dari sinyal sensor dan evaluasi dengan skor F1 makro serta matriks kebingungan.</p></details></div>
+        </article>
+        <article class="project">
+          <div class="project-visual" aria-hidden="true"><div class="plot bars">
+            <span style="--bar-height:33%"></span><span style="--bar-height:48%"></span><span style="--bar-height:42%"></span><span style="--bar-height:68%"></span><span style="--bar-height:61%"></span><span style="--bar-height:88%"></span>
+          </div></div>
+          <div class="project-copy">
+            <small>Data Science</small>
+            <h3>Analisis Kelulusan Test Kenaikan Jabatan PNS</h3>
+            <p>Mengeksplorasi sebaran nilai dan pola kelulusan pada tes kenaikan jabatan PNS.</p>
+            <details><summary>Detail proyek</summary><p>Analisis berfokus pada ringkasan hasil secara agregat, visualisasi distribusi nilai, dan perbandingan tingkat kelulusan antarkelompok.</p></details>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-visual" aria-hidden="true"><div class="plot bars waveform">
+            <span style="--bar-height:12%"></span><span style="--bar-height:21%"></span><span style="--bar-height:55%"></span><span style="--bar-height:86%"></span><span style="--bar-height:39%"></span><span style="--bar-height:68%"></span><span style="--bar-height:28%"></span><span style="--bar-height:14%"></span>
+          </div></div>
+          <div class="project-copy">
+            <small>AI · Analisis Audio</small>
+            <h3>Analisis suara batuk untuk deteksi TBC</h3>
+            <p>Mengkaji pola pada rekaman suara batuk dalam eksperimen klasifikasi terkait TBC.</p>
+            <details><summary>Detail proyek</summary><p>Eksperimen berfokus pada ekstraksi fitur audio dan evaluasi klasifikasi pada data berlabel.</p></details>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-visual" aria-hidden="true"><div class="text-visual">
+            <span>Citra masukan</span><span>Perbaikan kualitas</span><span>Citra keluaran</span>
+          </div></div>
+          <div class="project-copy">
+            <small>AI · Pemrosesan Citra</small>
+            <h3>Membangun AI untuk image enhancement</h3>
+            <p>Mengeksplorasi model untuk mengurangi noise dan memperjelas detail gambar.</p>
+            <details><summary>Detail proyek</summary><p>Eksperimen membandingkan citra sebelum dan sesudah pemrosesan untuk menilai ketajaman dan artefak visual.</p></details>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-visual" aria-hidden="true"><div class="text-visual">
+            <span>Citra lesi kulit</span><span>Klasifikasi citra</span><span>Evaluasi model</span>
+          </div></div>
+          <div class="project-copy">
+            <small>AI · Klasifikasi Citra</small>
+            <h3>AI untuk deteksi kanker kulit</h3>
+            <p>Mengeksplorasi klasifikasi citra lesi kulit dengan machine learning.</p>
+            <details><summary>Detail proyek</summary><p>Eksperimen menggunakan citra berlabel dan berfokus pada evaluasi performa serta peninjauan kesalahan klasifikasi.</p></details>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-visual" aria-hidden="true"><div class="text-visual">
+            <span>Cerah</span><span>Berawan</span><span>Hujan</span>
+          </div></div>
+          <div class="project-copy">
+            <small>AI · Klasifikasi Citra</small>
+            <h3>Deteksi Cuaca</h3>
+            <p>Mengelompokkan kondisi cuaca seperti cerah, berawan, dan hujan berdasarkan foto.</p>
+            <details><summary>Detail proyek</summary><p>Eksperimen menggunakan foto berlabel dan memeriksa apakah perubahan pencahayaan memengaruhi hasil klasifikasi.</p></details>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-visual" aria-hidden="true"><div class="text-visual">
+            <span>Teks berbahasa Indonesia</span><span>Klasifikasi teks</span><span>Label emosi</span>
+          </div></div>
+          <div class="project-copy">
+            <small>AI · Pemrosesan Bahasa Alami</small>
+            <h3>Analisis Emosi</h3>
+            <p>Mengelompokkan ekspresi emosi seperti senang, sedih, dan marah dalam teks berbahasa Indonesia.</p>
+            <details><summary>Detail proyek</summary><p>Eksperimen menggunakan teks berlabel dan meninjau contoh kalimat ambigu yang sulit diklasifikasikan.</p></details>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="inner contact" id="kontak">
+      <div class="contact-copy">
+        <h2>Punya proyek?<br>Mari diskusi.</h2>
+        <p>Ceritakan pertanyaan yang ingin Anda jawab dengan data atau ide AI yang ingin Anda jelajahi.</p>
+        <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=flatansa39%40gmail.com" target="_blank" rel="noopener" aria-label="Kirim email melalui Gmail (buka tab baru)">Kirim email ↗</a>
+      </div>
+      <div class="portrait" aria-hidden="true"><img src="potret-latansa-nury.jpg" alt="" loading="lazy"></div>
+    </section>
+  </main>
+  <footer class="inner">
+    <div class="footer-links"><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a></div>
+    <p>Latansa Nury · Portofolio</p>
+  </footer>
+</div>
+<script>
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.getElementById('navigasi');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+document.documentElement.classList.add('js');
+menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', (event) => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+const teachingGallery = document.getElementById('foto-mengajar');
+document.getElementById('buka-foto-mengajar').addEventListener('click', () => {
+  teachingGallery.showModal();
+});
+</script>
+</body>
+</html>
